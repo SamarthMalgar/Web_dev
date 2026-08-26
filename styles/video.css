@@ -1,0 +1,38 @@
+
+    .thumbnail {
+     width: 100%;
+    }
+
+    .video-title {
+      margin-top: 0px;
+      line-height: 20px;
+      margin-bottom: 15px;
+    }
+
+    .video-info-grid{
+      display: grid;
+      grid-template-columns: 50px 1fr;
+    }
+    .channel-info {
+      display: inline-block;
+    }
+    .video-author {
+      margin-bottom: 4px;
+      color: grey;
+    }
+     .video-stats{
+       color: grey; 
+      }
+    .profile-picture {
+      border-radius: 50px;
+      width: 40px;
+    }
+    .thumbnail-row {
+      margin-bottom: 12px;
+    }
+    .video-grid{
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      column-gap: 15px;
+      row-gap: 40px;
+    }

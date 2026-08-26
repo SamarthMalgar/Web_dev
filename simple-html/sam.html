@@ -1,0 +1,111 @@
+                                                                                 News.html
+
+                                                                                    SET 1
+
+
+<html>
+<head>
+<title>Latest News - Web Technologies Lab</title>
+<style>
+
+.news-list-items {
+list-style-type: square;
+padding: 5px 0;        
+margin-left: 30px;     
+}
+        
+        
+.news-link {
+text-decoration: none;
+color: blue;          
+cursor: pointer;
+}
+
+        
+.news-link:hover {
+color: red;            
+text-decoration: underline; 
+}
+
+        
+.news-image {
+width: 100%;            
+height: 250px;          
+border-radius: 10px;   
+margin-top: 10px;       
+margin-bottom: 20px;   
+object-fit: cover;     
+}
+
+        
+.news-detail-container {
+width: 90%;            
+padding: 15px;          
+margin: 20px auto;      
+border: 1px solid #ccc; 
+border-radius: 15px;   
+background-color: cyan; 
+}
+        
+        
+.news-detail-container:hover {
+background-color: pink; 
+}
+
+       
+.main-heading {
+text-align: center;
+color: navy;
+margin-top: 30px;
+}
+
+        
+.news-subheading {
+color: #333;
+border-bottom: 2px solid #ddd;
+padding-bottom: 5px;
+}
+        
+
+.news-description {
+line-height: 1.6;
+color: #555;
+}
+</style>
+</head>
+<body>
+
+<h1 class="main-heading">Latest News</h1>
+<ul class="news-list-items">
+<li><a class="news-link" href="#launch">New Product Launch - 2025</a></li>
+<li><a class="news-link" href="#award">Award for Innovation</a></li>
+</ul>
+
+<hr>
+    
+    <div class="news-detail-container" id="launch">
+        <h2 class="news-subheading">New Product Launch - 2025</h2>
+        <img src="image.jpg" alt="Image of a new product launch" class="news-image">
+        <p class="news-description">
+            We are excited to announce the launch of our revolutionary new product in Q1 2025. This device is set to redefine industry standards with its cutting-edge AI integration and sustainable design. Pre-orders will open next month. Stay tuned for more details!
+        </p>
+    </div>
+
+
+
+
+    <div class="news-detail-container" id="award">
+        <h2 class="news-subheading">Award for Innovation</h2>
+        <img src="image.jpg" alt="Image of an award trophy" class="news-image">
+        <p class="news-description">
+            Our research and development team has been honored with the prestigious "Tech Innovator of the Year" award. This recognition highlights our commitment to pushing the boundaries of technology and delivering novel solutions to our users worldwide.
+        </p>
+    </div>
+
+</body>
+</html>
+
+
+
+
+ 

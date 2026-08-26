@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>leave application</title>
+   <style> 
+        .box{
+            background-color: rgb(198, 201, 182);
+            color:rgb(231, 30, 30);
+        } 
+        .first, .last, .mail, .pass{
+            border:none;
+            padding-right: 4px;
+            padding-left: 4px;
+            padding-bottom: 5px;
+            padding-top: 5px;
+            border-radius: 5px;
+            font-size:17px;
+        } 
+        .submit, .rest{
+            margin-top: 20px;
+            margin-left: 35px;
+            background-color: rgb(59, 98, 223);
+             padding-right: 10px;
+            padding-left: 10px;
+            padding-bottom: 5px;
+            padding-top: 5px;
+            border-radius: 5px;
+            font-size:14px;
+            border:none;
+        }     
+        
+    </style>
+</head> 
+<body class="box">
+<center>
+    <h1>hostel leave application</h1>
+    <form>
+<h3>student details</h3>
+
+        first name: <input class="first" type="text" name="first name">
+        <p>last name: <input class="last" type="text" name="last name"></p>
+        <p>Email: <input class="mail" type="text" name="Email"></p>
+        <p>password : <input class="pass" type="password" name="password"></p>
+
+
+
+
+       <input type="radio" name="Gender">Male<br>
+       <input type="radio" name="Gender">female<br>
+       <input type="radio" name="Gender">Ohter<br>
+
+       <select name="department">
+        <option value="CSE">CSE</option>
+        <option value="EEE" checked="checked">EEE</option>
+        <option value="ECE">ECE</option>
+        <option value="AIML">AIML</option>
+        <option value="CSE">CSE</option>
+       </select>
+
+        <select name="section">
+        <option value="CSE">CSE01</option>
+        <option value="EEE">CSE02</option>
+        <option value="ECE">CSE03</option>
+        <option value="AIML">CSE04</option>
+        <option value="CSE">CSE05</option>
+       </select>
+<br>
+       <input class="submit" type="submit" name="submit" >
+        <input class="rest" type="reset" name="reset" >
+</center>
+    </form>
+   
+</body>
+</html>

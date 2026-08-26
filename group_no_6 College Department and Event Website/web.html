@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presidency University</title>
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-color: #003366; /* University Blue */
+            --secondary-color: #cfa900; /* Gold/Accent */
+            --text-color: #333;
+            --bg-color: #f4f4f4;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- PURE CSS TABS LOGIC (THE MAGIC) --- */
+        /* Hide the actual radio inputs */
+        input[type="radio"] {
+            display: none;
+        }
+
+        /* Hide all sections by default */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        /* Show specific section based on checked radio */
+        #nav-home:checked ~ main #home,
+        #nav-dept:checked ~ main #departments,
+        #nav-events:checked ~ main #events,
+        #nav-about:checked ~ main #about {
+            display: block;
+        }
+
+        /* Highlight active navigation button */
+        #nav-home:checked ~ header nav label[for="nav-home"],
+        #nav-dept:checked ~ header nav label[for="nav-dept"],
+        #nav-events:checked ~ header nav label[for="nav-events"],
+        #nav-about:checked ~ header nav label[for="nav-about"] {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- LAYOUT STYLES --- */
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav label {
+            cursor: pointer;
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav label:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* HOME SECTION */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .hero h1 { color: var(--primary-color); margin-bottom: 15px; }
+
+        /* DEPARTMENTS GRID */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .dept-card {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .dept-card:hover {
+            transform: translateY(-5px);
+            border-top-color: var(--secondary-color);
+        }
+
+        /* EVENTS SECTION (INNER TABS) */
+        .events-container {
+            display: flex;
+            background: var(--white);
+            height: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative; /* Needed for inner tabs */
+        }
+
+        /* Left Sidebar */
+        .events-sidebar {
+            width: 30%;
+            background-color: #f0f4f8;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .events-sidebar label {
+            padding: 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s;
+            display: block;
+        }
+
+        .events-sidebar label:hover { background-color: #e2e8f0; }
+        .event-date { font-size: 0.8rem; color: #666; margin-bottom: 5px; display: block;}
+
+        /* Right Display Area */
+        .events-display-frame {
+            width: 70%;
+            padding: 30px;
+            overflow-y: auto;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .event-detail-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.3s;
+        }
+
+        /* Logic for Event Tabs */
+        #evt-1:checked ~ .events-container .events-sidebar label[for="evt-1"],
+        #evt-2:checked ~ .events-container .events-sidebar label[for="evt-2"],
+        #evt-3:checked ~ .events-container .events-sidebar label[for="evt-3"] {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        #evt-1:checked ~ .events-container .events-sidebar label[for="evt-1"] .event-date,
+        #evt-2:checked ~ .events-container .events-sidebar label[for="evt-2"] .event-date,
+        #evt-3:checked ~ .events-container .events-sidebar label[for="evt-3"] .event-date {
+            color: #ccc;
+        }
+
+        #evt-1:checked ~ .events-container .events-display-frame #detail-1,
+        #evt-2:checked ~ .events-container .events-display-frame #detail-2,
+        #evt-3:checked ~ .events-container .events-display-frame #detail-3 {
+            display: block;
+        }
+
+        /* --- DEPARTMENT TAB CSS LOGIC (NEW) --- */
+        .dept-container {
+            display: flex;
+            background: var(--white);
+            height: 600px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .dept-sidebar {
+            width: 30%;
+            background-color: #f0f4f8;
+            border-right: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .dept-sidebar label {
+            padding: 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background 0.2s;
+            display: block;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .dept-sidebar label:hover { background-color: #e2e8f0; }
+
+        .dept-display-frame {
+            width: 70%;
+            padding: 30px;
+            overflow-y: auto;
+            background-image: radial-gradient(#e0e0e0 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .dept-detail-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.3s;
+        }
+
+        /* Active State for Departments */
+        #d-cse:checked ~ .dept-container .dept-sidebar label[for="d-cse"],
+        #d-civ:checked ~ .dept-container .dept-sidebar label[for="d-civ"],
+        #d-mec:checked ~ .dept-container .dept-sidebar label[for="d-mec"],
+        #d-ece:checked ~ .dept-container .dept-sidebar label[for="d-ece"] {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        #d-cse:checked ~ .dept-container .dept-display-frame #dept-detail-cse,
+        #d-civ:checked ~ .dept-container .dept-display-frame #dept-detail-civ,
+        #d-mec:checked ~ .dept-container .dept-display-frame #dept-detail-mec,
+        #d-ece:checked ~ .dept-container .dept-display-frame #dept-detail-ece {
+            display: block;
+        }
+
+        /* Registration Form */
+        .reg-form {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+        .reg-form input, .reg-form select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .reg-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .reg-btn:hover { background-color: var(--secondary-color); color: black;}
+
+        /* ABOUT SECTION */
+        .about-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .events-container { flex-direction: column; height: auto; }
+            .events-sidebar, .events-display-frame { width: 100%; }
+            .events-sidebar { height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MAIN NAVIGATION CONTROLS (Hidden Radios) -->
+    <!-- By checking one of these, CSS switches the visible section below -->
+    <input type="radio" name="main-nav" id="nav-home" checked>
+    <input type="radio" name="main-nav" id="nav-dept">
+    <input type="radio" name="main-nav" id="nav-events">
+    <input type="radio" name="main-nav" id="nav-about">
+
+    <!-- Header with Labels (acting as buttons) -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Presidency University</div>
+            <nav>
+                <ul>
+                    <li><label for="nav-home">Home</label></li>
+                    <li><label for="nav-dept">Departments</label></li>
+                    <li><label for="nav-events">Events</label></li>
+                    <li><label for="nav-about">About</label></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HOME SECTION -->
+        <div id="home" class="section-content">
+            <div class="hero">
+                <h1>Welcome to Future Engineering</h1>
+                <p>Gain the skills to shape the world at Presidency University.</p>
+                <br>
+                <img src="https://imgs.search.brave.com/PdN1SuqtQ62v-kisOn3q-uYCfRMST6MAyBpK0x2FVuw/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hZG1p/bi5nZW5peG9lZHVj/YXRpb24uY29tL3N0/b3JhZ2UvY29sbGVn/ZV9wYWdlLzVkYzEw/MWRiZTdmZWRfMS5q/cGc" alt="Campus" style="width:100%; max-width:600px; border-radius:10px;">
+            </div>
+        </div>
+
+        <!-- 2. DEPARTMENTS SECTION -->
+        <div id="departments" class="section-content">
+            <h2 style="margin-bottom: 20px;">School of Engineering</h2>
+
+            <!-- Hidden Controls for Dept Tabs (Pure CSS Logic) -->
+            <input type="radio" name="dept-nav" id="d-cse" checked>
+            <input type="radio" name="dept-nav" id="d-civ">
+            <input type="radio" name="dept-nav" id="d-mec">
+            <input type="radio" name="dept-nav" id="d-ece">
+
+            <div class="dept-container">
+                <!-- Left Sidebar: List of Departments -->
+                <div class="dept-sidebar">
+                    <label for="d-cse">Computer Science (CSE)</label>
+                    <label for="d-civ">Civil Engineering</label>
+                    <label for="d-mec">Mechanical Engineering</label>
+                    <label for="d-ece">Electronics (ECE)</label>
+                </div>
+
+                <!-- Right Frame: Department Details -->
+                <div class="dept-display-frame">
+                    
+                    <!-- CSE DETAIL -->
+                    <div id="dept-detail-cse" class="dept-detail-card">
+                        <h2 style="color: var(--primary-color);">Computer Science & Engineering</h2>
+                        <img src="https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:180px; object-fit:cover; border-radius:5px; margin:15px 0;">
+                        <p><strong>Focus Area:</strong> AI, Machine Learning, Full Stack Development, and Cloud Computing.</p>
+                        <br>
+                        <p>The CSE department is the flagship school of Presidency University, offering cutting-edge curriculum designed by industry experts from IBM and Microsoft.</p>
+                        <br>
+                        <h4 style="color: var(--secondary-color);">Key Labs:</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>High Performance Computing Lab</li>
+                            <li>IoT & Sensors Lab</li>
+                            <li>Data Analytics Center</li>
+                        </ul>
+                    </div>
+
+                    <!-- CIVIL DETAIL -->
+                    <div id="dept-detail-civ" class="dept-detail-card">
+                        <h2 style="color: var(--primary-color);">Civil Engineering</h2>
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:180px; object-fit:cover; border-radius:5px; margin:15px 0;">
+                        <p><strong>Focus Area:</strong> Structural Engineering, Urban Planning, and Green Construction.</p>
+                        <br>
+                        <p>We focus on sustainable infrastructure development. Our students work on real-world projects involving smart city planning.</p>
+                        <br>
+                        <h4 style="color: var(--secondary-color);">Key Labs:</h4>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>Material Testing Lab</li>
+                            <li>Geotechnical Engineering Lab</li>
+                            <li>CAD/CAM Center</li>
+                        </ul>
+                    </div>
+
+                    <!-- MECHANICAL DETAIL -->
+                    <div id="dept-detail-mec" class="dept-detail-card">
+                        <h2 style="color: var(--primary-color);">Mechanical Engineering</h2>
+                        <img src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:180px; object-fit:cover; border-radius:5px; margin:15px 0;">
+                        <p><strong>Focus Area:</strong> Robotics, Thermodynamics, Automotive Systems, and Mechatronics.</p>
+                        <br>
+                        <p>Equipped with modern workshops, our mechanical department allows students to build race cars, drones, and robotic arms.</p>
+                    </div>
+
+                    <!-- ECE DETAIL -->
+                    <div id="dept-detail-ece" class="dept-detail-card">
+                        <h2 style="color: var(--primary-color);">Electronics & Comm. (ECE)</h2>
+                        <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:180px; object-fit:cover; border-radius:5px; margin:15px 0;">
+                        <p><strong>Focus Area:</strong> VLSI Design, Embedded Systems, Signal Processing, and 5G Technology.</p>
+                        <br>
+                        <p>Bridging the gap between hardware and software, ECE students lead innovations in chip design and telecommunications.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. EVENTS SECTION (With Inner Tabs/Frames) -->
+        <div id="events" class="section-content">
+            <h2 style="margin-bottom: 20px;">Campus Events</h2>
+            
+            <!-- Hidden Controls for Event Tabs -->
+            <input type="radio" name="event-nav" id="evt-1" checked>
+            <input type="radio" name="event-nav" id="evt-2">
+            <input type="radio" name="event-nav" id="evt-3">
+
+            <div class="events-container">
+                <!-- Left Sidebar -->
+                <div class="events-sidebar">
+                    <label for="evt-1">
+                        <span class="event-date">Oct 25, 2024</span>
+                        <strong>Techathon 2024</strong>
+                    </label>
+                    <label for="evt-2">
+                        <span class="event-date">Nov 10, 2024</span>
+                        <strong>Meraki Fest</strong>
+                    </label>
+                    <label for="evt-3">
+                        <span class="event-date">Nov 15, 2024</span>
+                        <strong>Robotics Shop</strong>
+                    </label>
+                </div>
+
+                <!-- Right Content Frame -->
+                <div class="events-display-frame">
+                    
+                    <!-- EVENT 1 DETAIL -->
+                    <div id="detail-1" class="event-detail-card">
+                        <h2 style="color: var(--primary-color);">Techathon 2024</h2>
+                        <img src="https://images.unsplash.com/photo-1504384308090-c54be3852f33?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:150px; object-fit:cover; border-radius:5px; margin:10px 0;">
+                        <p><strong>Venue:</strong> Auditorium Block A | <strong>Time:</strong> 24 Hours</p>
+                        <p style="margin-top:10px;">Join the biggest coding marathon.</p>
+                        
+                        <!-- Registration Form -->
+                        <div class="reg-form">
+                            <h4>Register for Techathon</h4>
+                            <form>
+                                <input type="text" placeholder="Student Name" required>
+                                <input type="text" placeholder="USN / ID Number" required>
+                                <input type="email" placeholder="College Email" required>
+                                <button type="submit" class="reg-btn">Submit Registration</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- EVENT 2 DETAIL -->
+                    <div id="detail-2" class="event-detail-card">
+                        <h2 style="color: var(--primary-color);">Meraki Cultural Fest</h2>
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:150px; object-fit:cover; border-radius:5px; margin:10px 0;">
+                        <p><strong>Venue:</strong> Main Ground | <strong>Time:</strong> 5:00 PM</p>
+                        <p style="margin-top:10px;">Music, Dance, and Art celebration.</p>
+                        
+                        <div class="reg-form">
+                            <h4>Get Entry Pass</h4>
+                            <form>
+                                <input type="text" placeholder="Student Name" required>
+                                <input type="text" placeholder="USN" required>
+                                <button type="submit" class="reg-btn">Request Pass</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- EVENT 3 DETAIL -->
+                    <div id="detail-3" class="event-detail-card">
+                        <h2 style="color: var(--primary-color);">Robotics Workshop</h2>
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" style="width:100%; height:150px; object-fit:cover; border-radius:5px; margin:10px 0;">
+                        <p><strong>Venue:</strong> Lab 304 | <strong>Time:</strong> 10:00 AM</p>
+                        <p style="margin-top:10px;">Build your own Line Follower Robot.</p>
+                        
+                        <div class="reg-form">
+                            <h4>Workshop Registration</h4>
+                            <form>
+                                <input type="text" placeholder="Student Name" required>
+                                <select>
+                                    <option>ECE Dept</option>
+                                    <option>CSE Dept</option>
+                                    <option>Mech Dept</option>
+                                </select>
+                                <button type="submit" class="reg-btn">Enroll Now</button>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. ABOUT SECTION -->
+        <div id="about" class="section-content">
+            <div class="about-container">
+                <h2>About Presidency University</h2>
+                <p>Located in Bengaluru, we are known for academic excellence and industry-aligned curriculum.</p>
+                <br>
+                <h3>Contact Us</h3>
+                <p>Itgalpur, Rajanakunte, Yelahanka, Bengaluru, Karnataka 560064</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
